@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#007D60" />
+  <title>Belanja Rokok — Catatan Modal</title>
+  <style>
+    :root {
+      --green: #007D60;
+      --green-dark: #00634C;
+      --green-soft: #E6F4F0;
+      --green-mid: #B8DFD4;
+      --bg-page: #F2F5F7;
+      --bg-app: #FFFFFF;
+      --surface: #F1F4F7;
+      --border: #EAEEF2;
+      --text: #1B2329;
+      --text-muted: #6C7A86;
+      --text-light: #96A3AF;
+      --danger: #D14343;
+      --danger-soft: #FDECEC;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-fab: 0 6px 18px rgba(0, 125, 96, 0.32);
+      --shadow-bar: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: var(--bg-app);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 32px rgba(15, 23, 42, 0.06);
+    }
+
+    /* Top Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px 10px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 1px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border: none;
+      background: transparent;
+      color: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--green-soft);
+    }
+
+    .icon-btn:active {
+      background: var(--green-mid);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 0 14px;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px 11px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text-muted);
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Search & Sort Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px 10px;
+      background: var(--bg-app);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sort-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--green);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .sort-btn:hover {
+      background: var(--green-soft);
+    }
+
+    .search-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--green);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border: 1px solid transparent;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 0 34px 0 38px;
+      font-size: 14px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      background: var(--bg-app);
+      border-color: var(--green);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Filter Chips Row */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      gap: 8px;
+      background: #FAFBFD;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--bg-app);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--green-soft);
+      border-color: var(--green-mid);
+      color: var(--green);
+    }
+
+    .sort-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    /* Product List */
+    .content {
+      flex: 1;
+      padding-bottom: 156px;
+    }
+
+    .product-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-app);
+      transition: background 0.12s ease;
+    }
+
+    .product-item.selected {
+      background: #F4FBF8;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: #9AA6B2;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      user-select: none;
+      letter-spacing: -0.02em;
+    }
+
+    .product-item.selected .avatar {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .item-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .item-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .edit-inline-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-light);
+      padding: 2px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+
+    .edit-inline-btn:hover {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .item-meta {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .price-pill {
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .price-pill:hover {
+      color: var(--green);
+      text-decoration: underline;
+    }
+
+    .item-subtotal {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 3px;
+    }
+
+    /* Stepper */
+    .item-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1px solid #D9E1E8;
+      border-radius: 10px;
+      background: var(--bg-app);
+      overflow: hidden;
+      height: 34px;
+    }
+
+    .product-item.selected .stepper {
+      border-color: var(--green);
+    }
+
+    .step-btn {
+      width: 32px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--green);
+      font-size: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.12s ease;
+    }
+
+    .step-btn:hover {
+      background: var(--green-soft);
+    }
+
+    .step-btn:active {
+      background: var(--green-mid);
+    }
+
+    .step-btn:disabled {
+      color: #CBD5E1;
+      cursor: default;
+      background: transparent;
+    }
+
+    .step-input {
+      width: 38px;
+      height: 100%;
+      border: none;
+      border-left: 1px solid #E5EBF0;
+      border-right: 1px solid #E5EBF0;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+      outline: none;
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+
+    .step-input::-webkit-outer-spin-button,
+    .step-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .product-item.selected .step-input {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .est-hint {
+      font-size: 11px;
+      color: var(--text-light);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 56px 24px;
+      color: var(--text-muted);
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text-light);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .empty-desc {
+      font-size: 13.5px;
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    /* History Cards */
+    .history-list {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .history-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--bg-app);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .history-head {
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .history-date {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .history-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .history-note {
+      font-size: 12px;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .history-total {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--green);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .history-expand-hint {
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .history-body {
+      border-top: 1px solid var(--border);
+      background: #FAFBFD;
+      padding: 10px 14px 12px;
+      display: none;
+    }
+
+    .history-card.open .history-body {
+      display: block;
+    }
+
+    .history-items {
+      list-style: none;
+      margin: 0 0 12px;
+      padding: 0;
+    }
+
+    .history-items li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 5px 0;
+      font-size: 13px;
+      border-bottom: 1px dashed #E5EBF0;
+    }
+
+    .history-items li:last-child {
+      border-bottom: none;
+    }
+
+    .history-item-name {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .history-item-qty {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .history-item-sub {
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Floating Action Button (Kasir Pintar Style) */
+    .fab {
+      position: fixed;
+      right: max(18px, calc(50% - 262px));
+      bottom: 92px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: none;
+      background: var(--green);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-fab);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 35;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .fab:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .fab:active {
+      transform: scale(0.95);
+    }
+
+    .fab.hidden {
+      display: none;
+    }
+
+    /* Bottom Summary Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-app);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-bar);
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 40;
+    }
+
+    .bottom-bar.hidden {
+      display: none;
+    }
+
+    .summary-info {
+      min-width: 0;
+    }
+
+    .summary-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .summary-total {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--green-dark);
+    }
+
+    .btn-secondary {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--green-mid);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: #E4E9EE;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #FAD7D7;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    /* Dropdown Menu */
+    .menu-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 48;
+      display: none;
+    }
+
+    .menu-backdrop.open {
+      display: block;
+    }
+
+    .dropdown-menu {
+      position: fixed;
+      top: 52px;
+      right: max(12px, calc(50% - 268px));
+      background: var(--bg-app);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+      min-width: 210px;
+      padding: 6px;
+      z-index: 49;
+      display: none;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-item:hover {
+      background: var(--surface);
+    }
+
+    .menu-item.danger {
+      color: var(--danger);
+    }
+
+    .menu-item.danger:hover {
+      background: var(--danger-soft);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    @media (min-width: 520px) {
+      .modal-overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: var(--bg-app);
+      border-radius: 18px 18px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @media (min-width: 520px) {
+      .modal-card {
+        border-radius: 16px;
+      }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0.7; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      padding: 16px 18px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-footer {
+      padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #D9E1E8;
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--bg-app);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--green);
+    }
+
+    .form-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .checkout-list {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      max-height: 280px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .checkout-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .checkout-list li:last-child {
+      border-bottom: none;
+    }
+
+    .checkout-total-box {
+      background: var(--green-soft);
+      border: 1px solid var(--green-mid);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .checkout-total-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .checkout-total-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .confirm-box {
+      background: var(--danger-soft);
+      border: 1px solid #F7C6C6;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--danger);
+      display: none;
+    }
+
+    .confirm-box.open {
+      display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 158px;
+      transform: translateX(-50%) translateY(16px);
+      background: #1B2329;
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      white-space: nowrap;
+      max-width: 90vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Header -->
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Daftar Belanja Rokok</div>
+            <div class="brand-sub" id="productCountSub">158 produk · estimasi harga modal</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="menuBtn" aria-label="Menu lainnya">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" id="tabDaftar" role="tab" aria-selected="true">
+          Belanja <span class="tab-badge" id="badgeCart">0</span>
+        </button>
+        <button type="button" class="tab-btn" id="tabRiwayat" role="tab" aria-selected="false">
+          Riwayat <span class="tab-badge" id="badgeHistory">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- View: Daftar Belanja -->
+    <main class="content" id="viewDaftar">
+      <div class="toolbar">
+        <button type="button" class="sort-btn" id="sortBtn" aria-label="Urutkan produk" title="Urutkan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 4v16"></path>
+            <path d="M3 8l4-4 4 4"></path>
+            <path d="M13 6h8"></path>
+            <path d="M13 12h6"></path>
+            <path d="M13 18h4"></path>
+          </svg>
+        </button>
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="search" class="search-input" id="searchInput" placeholder="Cari nama rokok..." autocomplete="off" />
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Hapus pencarian">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-chips">
+          <button type="button" class="chip active" id="chipAll">Semua</button>
+          <button type="button" class="chip" id="chipSelected">Dipilih (0)</button>
+        </div>
+        <span class="sort-label" id="sortLabel">A–Z</span>
+      </div>
+
+      <ul class="product-list" id="productList"></ul>
+      <div class="empty-state" id="emptyProducts" style="display:none;">
+        <div class="empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+        <p class="empty-title" id="emptyProductsTitle">Tidak ada produk cocok</p>
+        <p class="empty-desc" id="emptyProductsDesc">Coba kata kunci lain atau tekan tombol + di kanan bawah.</p>
+      </div>
+    </main>
+
+    <!-- View: Riwayat Belanja -->
+    <section class="content" id="viewRiwayat" style="display:none;">
+      <div class="history-list" id="historyList"></div>
+      <div class="empty-state" id="emptyHistory" style="display:none;">
+        <div class="empty-icon">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <p class="empty-title">Belum ada riwayat belanja</p>
+        <p class="empty-desc">Pilih jumlah rokok di tab Belanja, lalu tekan Simpan untuk mencatatnya di sini.</p>
+      </div>
+    </section>
+
+    <!-- Floating Add Button -->
+    <button type="button" class="fab" id="fabAdd" aria-label="Tambah rokok baru" title="Tambah rokok baru">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+    </button>
+
+    <!-- Sticky Bottom Summary Bar -->
+    <div class="bottom-bar" id="bottomBar">
+      <div class="summary-info">
+        <div class="summary-count" id="summaryCount">0 bungkus · 0 merek</div>
+        <div class="summary-total" id="summaryTotal">Rp 0</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="clearCartBtn" disabled>Reset</button>
+        <button type="button" class="btn btn-primary" id="checkoutBtn" disabled>
+          Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overflow Menu -->
+  <div class="menu-backdrop" id="menuBackdrop"></div>
+  <div class="dropdown-menu" id="dropdownMenu" role="menu">
+    <button type="button" class="menu-item" id="menuAddProduct">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+      Tambah Rokok Baru
+    </button>
+    <button type="button" class="menu-item" id="menuExportJson">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      Backup Data (JSON)
+    </button>
+    <button type="button" class="menu-item" id="menuImportJson">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+      Restore Data (JSON)
+    </button>
+    <button type="button" class="menu-item danger" id="menuResetDefault">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+      Pulihkan Daftar Awal
+    </button>
+  </div>
+  <input type="file" accept=".json,application/json" id="importFileInput" class="hidden-input" />
+
+  <!-- Modal: Add / Edit Product -->
+  <div class="modal-overlay" id="productModal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="productModalTitle">Tambah Rokok</h2>
+        <button type="button" class="icon-btn" id="closeProductModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="productForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="inputProductName">Nama Rokok</label>
+            <input type="text" class="form-input" id="inputProductName" placeholder="Contoh: Sampoerna Mild 16" required maxlength="80" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="inputProductPrice">Estimasi Harga Modal (per bungkus)</label>
+            <input type="number" class="form-input" id="inputProductPrice" placeholder="Contoh: 35000" min="0" step="100" inputmode="numeric" required />
+            <div class="form-hint">Dalam Rupiah. Harga bisa diubah kapan saja kalau dari sales naik/turun.</div>
+          </div>
+
+          <div class="confirm-box" id="deleteConfirmBox">
+            Hapus produk <strong id="deleteProductName"></strong> dari daftar?
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteProductBtn">Ya, Hapus</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="cancelDeleteProductBtn">Batal</button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer" style="justify-content:space-between;">
+          <button type="button" class="btn btn-danger btn-sm" id="deleteProductBtn" style="display:none;">Hapus</button>
+          <div style="display:flex; gap:8px; margin-left:auto;">
+            <button type="button" class="btn btn-ghost" id="cancelProductBtn">Batal</button>
+            <button type="submit" class="btn btn-primary" id="saveProductBtn">Simpan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Review & Save Shopping List -->
+  <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="checkoutModalTitle">Ringkasan Belanja</h2>
+        <button type="button" class="icon-btn" id="closeCheckoutModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="checkout-total-box">
+          <div>
+            <div class="checkout-total-label">Total Estimasi Modal</div>
+            <div style="font-size:12px; color:var(--green-dark);" id="checkoutMeta">0 bungkus</div>
+          </div>
+          <div class="checkout-total-value" id="checkoutTotal">Rp 0</div>
+        </div>
+
+        <ul class="checkout-list" id="checkoutList"></ul>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="checkoutNote">Catatan (opsional)</label>
+          <input type="text" class="form-input" id="checkoutNote" placeholder="Misal: Belanja agen depan / titip Budi" maxlength="80" />
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" class="btn btn-secondary" id="copyCheckoutBtn">Salin Teks</button>
+        <button type="button" class="btn btn-primary" id="confirmSaveHistoryBtn">Simpan ke Riwayat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Reset Default / Clear -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="modal-title" id="confirmModalTitle">Konfirmasi</h2>
+        <button type="button" class="icon-btn" id="closeConfirmModal" aria-label="Tutup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmModalText" style="margin:0; font-size:14.5px; color:var(--text);"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="cancelConfirmBtn">Batal</button>
+        <button type="button" class="btn btn-danger" id="okConfirmBtn">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'belanja_rokok_v1';
+
+      // 158 produk dari screenshot Kasir Pintar (hanya nama & estimasi harga modal)
+      var DEFAULT_PRODUCTS = [
+        { id: 'p1', name: '3vo mango apple', price: 33000 },
+        { id: 'p2', name: '3vo mathca klik', price: 23000 },
+        { id: 'p3', name: '3vo melon apple', price: 33000 },
+        { id: 'p4', name: 'Alva 12', price: 8500 },
+        { id: 'p5', name: 'Arja 12', price: 10300 },
+        { id: 'p6', name: 'Arja Leci', price: 12000 },
+        { id: 'p7', name: 'Arja anggur', price: 12000 },
+        { id: 'p8', name: 'Aroma Bold 12', price: 16600 },
+        { id: 'p9', name: 'Aroma Bold 16', price: 22100 },
+        { id: 'p10', name: 'Aroma Ice Berry Tea 16', price: 23700 },
+        { id: 'p11', name: 'Aroma Mile 16', price: 22100 },
+        { id: 'p12', name: 'Aroma Royal Apple', price: 14000 },
+        { id: 'p13', name: 'Aroma Royal Berry', price: 14000 },
+        { id: 'p14', name: 'Aroma Royal Mango', price: 14000 },
+        { id: 'p15', name: 'Aroma Royal Tea', price: 14000 },
+        { id: 'p16', name: 'Aroma Slim', price: 14000 },
+        { id: 'p17', name: 'BMW Bintang Mas', price: 11000 },
+        { id: 'p18', name: 'Black matcha', price: 16000 },
+        { id: 'p19', name: 'Black matcha kuro (hitam)', price: 33000 },
+        { id: 'p20', name: 'Black matcha shiro (putih)', price: 33000 },
+        { id: 'p21', name: 'Brown Kopi', price: 15000 },
+        { id: 'p22', name: 'Camel Connect', price: 32000 },
+        { id: 'p23', name: 'Camel Ice Lime', price: 24800 },
+        { id: 'p24', name: 'Camel Ice Red', price: 24800 },
+        { id: 'p25', name: 'Camel Intens Blue 16', price: 22100 },
+        { id: 'p26', name: 'Camel Kretek', price: 14000 },
+        { id: 'p27', name: 'Camel Kuning Panjang', price: 32000 },
+        { id: 'p28', name: 'Camel Kuning Pendek', price: 31000 },
+        { id: 'p29', name: 'Camel Putih Panjang', price: 32000 },
+        { id: 'p30', name: 'Camel Putih Pendek', price: 31000 },
+        { id: 'p31', name: 'Camel Ungu 12', price: 19000 },
+        { id: 'p32', name: 'Camel Ungu 16', price: 25000 },
+        { id: 'p33', name: 'Cello Apple', price: 10000 },
+        { id: 'p34', name: 'Cello Berry', price: 10000 },
+        { id: 'p35', name: 'Cello Hijau', price: 9000 },
+        { id: 'p36', name: 'Cello Merah', price: 9000 },
+        { id: 'p37', name: 'Class Mild Purple 16', price: 31200 },
+        { id: 'p38', name: 'Class Mild Putih', price: 30000 },
+        { id: 'p39', name: 'Climax Clik Mango 20', price: 27500 },
+        { id: 'p40', name: 'Climax Clik Mix 20', price: 27500 },
+        { id: 'p41', name: 'Diablo', price: 11000 },
+        { id: 'p42', name: 'Diplomat Evo 16', price: 26000 },
+        { id: 'p43', name: 'Diplomat matcha', price: 26000 },
+        { id: 'p44', name: 'Djarum 76 Apple', price: 14600 },
+        { id: 'p45', name: 'Djarum 76 Apple Royale', price: 16200 },
+        { id: 'p46', name: 'Djarum 76 Mangga', price: 14600 },
+        { id: 'p47', name: 'Djarum 76 Mangga Royal', price: 16200 },
+        { id: 'p48', name: 'Djarum Coklat', price: 16000 },
+        { id: 'p49', name: 'Djarum Coklat Extra', price: 16000 },
+        { id: 'p50', name: 'Djarum Coklat Extra Mocca', price: 16000 },
+        { id: 'p51', name: 'Djarum D', price: 14000 },
+        { id: 'p52', name: 'Djarum Super 12', price: 23100 },
+        { id: 'p53', name: 'Djarum Super Espresso Gold', price: 18000 },
+        { id: 'p54', name: 'Djarum Super Kretek', price: 16000 },
+        { id: 'p55', name: 'Djarum Super MLD Fresh Cola', price: 28000 },
+        { id: 'p56', name: 'Djarum super espresso hitam 12', price: 14000 },
+        { id: 'p57', name: 'Djisamsu 12 kretek', price: 19400 },
+        { id: 'p58', name: 'Djisamsu Magnum Bintang', price: 23200 },
+        { id: 'p59', name: 'Djisamsu Magnum Kretek Refine', price: 13200 },
+        { id: 'p60', name: 'Djiwa', price: 9000 },
+        { id: 'p61', name: 'Dunhill Hitam', price: 30000 },
+        { id: 'p62', name: 'Dunhill Kretek', price: 21000 },
+        { id: 'p63', name: 'Dunhill Putih', price: 30000 },
+        { id: 'p64', name: 'Envio Kretek 12', price: 11700 },
+        { id: 'p65', name: 'Envio Kretek Jambu', price: 11000 },
+        { id: 'p66', name: 'Envio Mild', price: 23000 },
+        { id: 'p67', name: 'Envio Mild Watermelon', price: 23000 },
+        { id: 'p68', name: 'Esse Change Juicy', price: 40000 },
+        { id: 'p69', name: 'Esse Cheng 20', price: 40300 },
+        { id: 'p70', name: 'Esse Cheng Double', price: 43000 },
+        { id: 'p71', name: 'Evo Berry', price: 26000 },
+        { id: 'p72', name: 'Evo Berry Squizz 12', price: 19200 },
+        { id: 'p73', name: 'Evo Leci', price: 26000 },
+        { id: 'p74', name: 'Evo Leci 12', price: 19000 },
+        { id: 'p75', name: 'Evo Mangga Squizz 12', price: 19200 },
+        { id: 'p76', name: 'Evo Mangga Squizz 16', price: 26000 },
+        { id: 'p77', name: 'Evolution Merah', price: 43500 },
+        { id: 'p78', name: 'Gudang Filter', price: 25900 },
+        { id: 'p79', name: 'Gudang Garam Merah', price: 15000 },
+        { id: 'p80', name: 'Gudang garam merah 16', price: 18000 },
+        { id: 'p81', name: 'Hijau', price: 10000 },
+        { id: 'p82', name: 'Hs Slank', price: 26000 },
+        { id: 'p83', name: 'Hs double', price: 33000 },
+        { id: 'p84', name: 'Hs matcha', price: 10000 },
+        { id: 'p85', name: 'Janaka 16', price: 12000 },
+        { id: 'p86', name: 'Jinggo', price: 9000 },
+        { id: 'p87', name: 'Juara Apple', price: 13000 },
+        { id: 'p88', name: 'Juara Berry', price: 13000 },
+        { id: 'p89', name: 'Juara Coklat', price: 13000 },
+        { id: 'p90', name: 'Juara Intens Pucuk', price: 13000 },
+        { id: 'p91', name: 'Juara Klik Hijau', price: 15000 },
+        { id: 'p92', name: 'Juara Klik Sweetmint', price: 15300 },
+        { id: 'p93', name: 'Juara Klik Ungu', price: 15000 },
+        { id: 'p94', name: 'Juara Klik Watermelon', price: 15300 },
+        { id: 'p95', name: 'Juara Pisang', price: 13000 },
+        { id: 'p96', name: 'Juara Teh Manis 12', price: 13500 },
+        { id: 'p97', name: 'Juara intens pisang', price: 13000 },
+        { id: 'p98', name: 'Juara intens soda gembira', price: 13000 },
+        { id: 'p99', name: 'KC', price: 9000 },
+        { id: 'p100', name: 'LA Ice', price: 34000 },
+        { id: 'p101', name: 'LA Ice Mangoboost', price: 34000 },
+        { id: 'p102', name: 'LA Ice Purple Bost', price: 34000 },
+        { id: 'p103', name: 'La Bold', price: 38000 },
+        { id: 'p104', name: 'La Lights', price: 34000 },
+        { id: 'p105', name: 'La Menthol', price: 34000 },
+        { id: 'p106', name: 'Lamborghini merah', price: 25000 },
+        { id: 'p107', name: 'Langsep 16', price: 10000 },
+        { id: 'p108', name: 'Lucky Strike Filter', price: 33800 },
+        { id: 'p109', name: 'Magnum Filter', price: 26000 },
+        { id: 'p110', name: 'Magnum Kretek Coklat', price: 13000 },
+        { id: 'p111', name: 'Magnum Kretek Hitam', price: 16000 },
+        { id: 'p112', name: 'Magnum Max 12', price: 17000 },
+        { id: 'p113', name: 'Magnum Max 20', price: 26000 },
+        { id: 'p114', name: 'Magnum Max Kretek', price: 12000 },
+        { id: 'p115', name: 'Mahayana', price: 10000 },
+        { id: 'p116', name: 'Marlboro Biru', price: 53000 },
+        { id: 'p117', name: 'Marlboro Bolong 20', price: 39000 },
+        { id: 'p118', name: 'Marlboro Filter Black 12', price: 24000 },
+        { id: 'p119', name: 'Marlboro Kretek 12 Biru', price: 11000 },
+        { id: 'p120', name: 'Marlboro Kretek 12 Merah', price: 11000 },
+        { id: 'p121', name: 'Marlboro Kretek 16 biru', price: 12000 },
+        { id: 'p122', name: 'Marlboro Merah', price: 53000 },
+        { id: 'p123', name: 'Marlboro Putih', price: 53000 },
+        { id: 'p124', name: 'Mustang', price: 16000 },
+        { id: 'p125', name: 'Neslite Blue Lable', price: 21000 },
+        { id: 'p126', name: 'Neslite Blueberry', price: 23000 },
+        { id: 'p127', name: 'Neslite Hitam', price: 21000 },
+        { id: 'p128', name: 'Neslite Menthol', price: 21000 },
+        { id: 'p129', name: 'Neslite Putih', price: 21000 },
+        { id: 'p130', name: 'Sakala 16', price: 9000 },
+        { id: 'p131', name: 'Sampoerna Kretek', price: 15400 },
+        { id: 'p132', name: 'Sampoerna Kretek Prima 12', price: 15300 },
+        { id: 'p133', name: 'Sampoerna Mild 12', price: 25000 },
+        { id: 'p134', name: 'Sampoerna Mild 16', price: 35300 },
+        { id: 'p135', name: 'Sampoerna Mild Menthol', price: 35000 },
+        { id: 'p136', name: 'Samsu Repil', price: 21000 },
+        { id: 'p137', name: 'Selera Hitam', price: 9000 },
+        { id: 'p138', name: 'Signature', price: 26000 },
+        { id: 'p139', name: 'Sukun Hitam', price: 10000 },
+        { id: 'p140', name: 'Surya 12', price: 25900 },
+        { id: 'p141', name: 'Surya 16', price: 34900 },
+        { id: 'p142', name: 'Surya Pro Merah', price: 32000 },
+        { id: 'p143', name: 'Ten mild', price: 22000 },
+        { id: 'p144', name: 'Twizz Ungu 12', price: 19000 },
+        { id: 'p145', name: 'Twizz Ungu 16', price: 25000 },
+        { id: 'p146', name: 'Twizz Yellow', price: 24900 },
+        { id: 'p147', name: 'Win Filter', price: 28000 },
+        { id: 'p148', name: 'Win Klik Berry Capsule', price: 29000 },
+        { id: 'p149', name: 'Win Klik Juicy', price: 23000 },
+        { id: 'p150', name: 'Win Kretek Berry', price: 11700 },
+        { id: 'p151', name: 'Win klik Ice Manggo', price: 23000 },
+        { id: 'p152', name: 'Wismilak', price: 15000 },
+        { id: 'p153', name: 'Wismilak Leci', price: 17000 },
+        { id: 'p154', name: 'Ziga', price: 17000 },
+        { id: 'p155', name: 'jazzy', price: 16500 },
+        { id: 'p156', name: 'moca matcha', price: 25000 },
+        { id: 'p157', name: 'neslite max', price: 17000 },
+        { id: 'p158', name: 'selera kuning', price: 10000 }
+      ];
+
+      var SORT_MODES = [
+        { id: 'az', label: 'A–Z' },
+        { id: 'za', label: 'Z–A' },
+        { id: 'price_asc', label: 'Termurah' },
+        { id: 'price_desc', label: 'Termahal' }
+      ];
+
+      var state = {
+        products: [],
+        cart: {},
+        history: [],
+        tab: 'daftar',
+        search: '',
+        filterSelected: false,
+        sortIndex: 0,
+        editingId: null,
+        openHistoryIds: {},
+        pendingConfirmAction: null
+      };
+
+      // Helpers
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.products) && parsed.products.length >= 0) {
+              state.products = parsed.products;
+            } else {
+              state.products = DEFAULT_PRODUCTS.slice();
+            }
+            state.cart = parsed.cart && typeof parsed.cart === 'object' ? parsed.cart : {};
+            state.history = Array.isArray(parsed.history) ? parsed.history : [];
+            return;
+          }
+        } catch (e) {
+          // ignore storage error
+        }
+        state.products = DEFAULT_PRODUCTS.map(function (p) {
+          return { id: p.id, name: p.name, price: p.price };
+        });
+        state.cart = {};
+        state.history = [];
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            products: state.products,
+            cart: state.cart,
+            history: state.history
+          }));
+        } catch (e) {
+          // ignore storage error
+        }
+      }
+
+      function formatRp(num) {
+        var n = Math.round(Number(num) || 0);
+        return 'Rp ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function getInitials(name) {
+        var clean = String(name || '').trim();
+        if (!clean) return '??';
+        if (clean.length === 1) return clean.toUpperCase();
+        return clean.charAt(0).toUpperCase() + clean.charAt(1).toLowerCase();
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDateTime(iso) {
+        try {
+          var d = new Date(iso);
+          return d.toLocaleDateString('id-ID', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          }) + ' · ' + d.toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit'
+          }).replace('.', ':');
+        } catch (e) {
+          return iso;
+        }
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('Rekap disalin ke clipboard');
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Rekap disalin ke clipboard');
+        } catch (e) {
+          showToast('Gagal menyalin teks');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function buildRecapText(items, total, note, dateStr) {
+        var lines = ['*Daftar Belanja Rokok*'];
+        if (dateStr) lines.push(dateStr);
+        lines.push('');
+        var totalQty = 0;
+        items.forEach(function (it, i) {
+          var sub = it.qty * it.price;
+          totalQty += it.qty;
+          lines.push((i + 1) + '. ' + it.name + ' — ' + it.qty + ' bks × ' + formatRp(it.price) + ' = ' + formatRp(sub));
+        });
+        lines.push('');
+        lines.push('Total: ' + totalQty + ' bks (' + items.length + ' merek)');
+        lines.push('*Total Estimasi: ' + formatRp(total) + '*');
+        if (note) lines.push('Catatan: ' + note);
+        return lines.join('\n');
+      }
+
+      function getCartSummary() {
+        var items = [];
+        var totalQty = 0;
+        var totalPrice = 0;
+        state.products.forEach(function (p) {
+          var qty = parseInt(state.cart[p.id], 10) || 0;
+          if (qty > 0) {
+            var sub = qty * p.price;
+            items.push({ id: p.id, name: p.name, price: p.price, qty: qty, subtotal: sub });
+            totalQty += qty;
+            totalPrice += sub;
+          }
+        });
+        return { items: items, totalQty: totalQty, totalPrice: totalPrice };
+      }
+
+      // Rendering
+      function getVisibleProducts() {
+        var q = state.search.trim().toLowerCase();
+        var list = state.products.filter(function (p) {
+          if (state.filterSelected && !(parseInt(state.cart[p.id], 10) > 0)) return false;
+          if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        var mode = SORT_MODES[state.sortIndex].id;
+        list.sort(function (a, b) {
+          if (mode === 'az') return a.name.localeCompare(b.name, 'id', { sensitivity: 'base' });
+          if (mode === 'za') return b.name.localeCompare(a.name, 'id', { sensitivity: 'base' });
+          if (mode === 'price_asc') return a.price - b.price || a.name.localeCompare(b.name, 'id');
+          if (mode === 'price_desc') return b.price - a.price || a.name.localeCompare(b.name, 'id');
+          return 0;
+        });
+        return list;
+      }
+
+      function updateSummaryUI() {
+        var summary = getCartSummary();
+        document.getElementById('productCountSub').textContent = state.products.length + ' produk · estimasi harga modal';
+        document.getElementById('badgeCart').textContent = summary.totalQty;
+        document.getElementById('badgeHistory').textContent = state.history.length;
+        document.getElementById('chipSelected').textContent = 'Dipilih (' + summary.items.length + ')';
+        document.getElementById('summaryCount').textContent = summary.totalQty + ' bungkus · ' + summary.items.length + ' merek';
+        document.getElementById('summaryTotal').textContent = formatRp(summary.totalPrice);
+        document.getElementById('clearCartBtn').disabled = summary.totalQty === 0;
+        document.getElementById('checkoutBtn').disabled = summary.totalQty === 0;
+      }
+
+      function renderProducts() {
+        var listEl = document.getElementById('productList');
+        var emptyEl = document.getElementById('emptyProducts');
+        var visible = getVisibleProducts();
+        document.getElementById('sortLabel').textContent = SORT_MODES[state.sortIndex].label;
+
+        if (visible.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.style.display = 'block';
+          if (state.filterSelected && !state.search.trim()) {
+            document.getElementById('emptyProductsTitle').textContent = 'Belum ada rokok dipilih';
+            document.getElementById('emptyProductsDesc').textContent = 'Tekan chip Semua lalu tambahkan jumlah bungkus yang mau dibeli.';
+          } else {
+            document.getElementById('emptyProductsTitle').textContent = 'Tidak ada produk cocok';
+            document.getElementById('emptyProductsDesc').textContent = 'Coba kata kunci lain atau tekan tombol + di kanan bawah.';
+          }
+          return;
+        }
+
+        emptyEl.style.display = 'none';
+        var html = '';
+        for (var i = 0; i < visible.length; i++) {
+          var p = visible[i];
+          var qty = parseInt(state.cart[p.id], 10) || 0;
+          var isSelected = qty > 0;
+          var sub = qty * p.price;
+          html +=
+            '<li class="product-item' + (isSelected ? ' selected' : '') + '" data-id="' + escapeHtml(p.id) + '">' +
+              '<div class="avatar">' + escapeHtml(getInitials(p.name)) + '</div>' +
+              '<div class="item-main">' +
+                '<div class="item-name-row">' +
+                  '<span class="item-name">' + escapeHtml(p.name) + '</span>' +
+                  '<button type="button" class="edit-inline-btn" data-action="edit" data-id="' + escapeHtml(p.id) + '" aria-label="Edit ' + escapeHtml(p.name) + '" title="Edit nama / harga">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>' +
+                  '</button>' +
+                '</div>' +
+                '<div class="item-meta">' +
+                  '<span class="price-pill" data-action="edit" data-id="' + escapeHtml(p.id) + '">' + formatRp(p.price) + ' / bks</span>' +
+                '</div>' +
+                (isSelected ? '<div class="item-subtotal">' + qty + ' bks = ' + formatRp(sub) + '</div>' : '') +
+              '</div>' +
+              '<div class="item-right">' +
+                '<div class="stepper">' +
+                  '<button type="button" class="step-btn" data-action="dec" data-id="' + escapeHtml(p.id) + '"' + (qty === 0 ? ' disabled' : '') + ' aria-label="Kurangi">−</button>' +
+                  '<input type="number" class="step-input" data-action="qty" data-id="' + escapeHtml(p.id) + '" value="' + qty + '" min="0" inputmode="numeric" aria-label="Jumlah ' + escapeHtml(p.name) + '" />' +
+                  '<button type="button" class="step-btn" data-action="inc" data-id="' + escapeHtml(p.id) + '" aria-label="Tambah">+</button>' +
+                '</div>' +
+              '</div>' +
+            '</li>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      function renderHistory() {
+        var listEl = document.getElementById('historyList');
+        var emptyEl = document.getElementById('emptyHistory');
+        if (state.history.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.style.display = 'block';
+          return;
+        }
+        emptyEl.style.display = 'none';
+        var html = '';
+        for (var i = 0; i < state.history.length; i++) {
+          var h = state.history[i];
+          var isOpen = !!state.openHistoryIds[h.id];
+          var itemsHtml = '';
+          for (var j = 0; j < h.items.length; j++) {
+            var it = h.items[j];
+            itemsHtml +=
+              '<li>' +
+                '<div>' +
+                  '<span class="history-item-name">' + escapeHtml(it.name) + '</span>' +
+                  '<span class="history-item-qty">' + it.qty + ' bks × ' + formatRp(it.price) + '</span>' +
+                '</div>' +
+                '<span class="history-item-sub">' + formatRp(it.qty * it.price) + '</span>' +
+              '</li>';
+          }
+          html +=
+            '<article class="history-card' + (isOpen ? ' open' : '') + '" data-hid="' + escapeHtml(h.id) + '">' +
+              '<div class="history-head" data-haction="toggle" data-hid="' + escapeHtml(h.id) + '">' +
+                '<div>' +
+                  '<div class="history-date">' + escapeHtml(formatDateTime(h.date)) + '</div>' +
+                  '<div class="history-sub">' + h.totalQty + ' bungkus · ' + h.items.length + ' merek</div>' +
+                  (h.note ? '<div class="history-note">' + escapeHtml(h.note) + '</div>' : '') +
+                '</div>' +
+                '<div>' +
+                  '<div class="history-total">' + formatRp(h.totalPrice) + '</div>' +
+                  '<div class="history-expand-hint">' + (isOpen ? 'Tutup ▲' : 'Rincian ▼') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="history-body">' +
+                '<ul class="history-items">' + itemsHtml + '</ul>' +
+                '<div class="history-actions">' +
+                  '<button type="button" class="btn btn-secondary btn-sm" data-haction="reload" data-hid="' + escapeHtml(h.id) + '">Muat ke Daftar</button>' +
+                  '<button type="button" class="btn btn-ghost btn-sm" data-haction="copy" data-hid="' + escapeHtml(h.id) + '">Salin Teks</button>' +
+                  '<button type="button" class="btn btn-danger btn-sm" data-haction="delete" data-hid="' + escapeHtml(h.id) + '" style="margin-left:auto;">Hapus</button>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        listEl.innerHTML = html;
+      }
+
+      function renderAll() {
+        var isDaftar = state.tab === 'daftar';
+        document.getElementById('tabDaftar').classList.toggle('active', isDaftar);
+        document.getElementById('tabDaftar').setAttribute('aria-selected', String(isDaftar));
+        document.getElementById('tabRiwayat').classList.toggle('active', !isDaftar);
+        document.getElementById('tabRiwayat').setAttribute('aria-selected', String(!isDaftar));
+        document.getElementById('viewDaftar').style.display = isDaftar ? 'block' : 'none';
+        document.getElementById('viewRiwayat').style.display = isDaftar ? 'none' : 'block';
+        document.getElementById('fabAdd').classList.toggle('hidden', !isDaftar);
+        document.getElementById('bottomBar').classList.toggle('hidden', !isDaftar);
+        document.getElementById('chipAll').classList.toggle('active', !state.filterSelected);
+        document.getElementById('chipSelected').classList.toggle('active', state.filterSelected);
+
+        updateSummaryUI();
+        if (isDaftar) {
+          renderProducts();
+        } else {
+          renderHistory();
+        }
+      }
+
+      // Single-row DOM update when changing quantity for snappy mobile feel
+      function setQty(id, newQty) {
+        var q = Math.max(0, Math.floor(Number(newQty) || 0));
+        if (q === 0) {
+          delete state.cart[id];
+        } else {
+          state.cart[id] = q;
+        }
+        saveState();
+        updateSummaryUI();
+
+        if (state.filterSelected && q === 0) {
+          renderProducts();
+          return;
+        }
+
+        var row = document.querySelector('.product-item[data-id="' + id + '"]');
+        if (!row) return;
+        var prod = state.products.find(function (x) { return x.id === id; });
+        if (!prod) return;
+
+        row.classList.toggle('selected', q > 0);
+        var decBtn = row.querySelector('[data-action="dec"]');
+        var qtyInput = row.querySelector('[data-action="qty"]');
+        if (decBtn) decBtn.disabled = q === 0;
+        if (qtyInput && document.activeElement !== qtyInput) qtyInput.value = q;
+
+        var main = row.querySelector('.item-main');
+        var subEl = row.querySelector('.item-subtotal');
+        if (q > 0) {
+          var subText = q + ' bks = ' + formatRp(q * prod.price);
+          if (!subEl) {
+            subEl = document.createElement('div');
+            subEl.className = 'item-subtotal';
+            main.appendChild(subEl);
+          }
+          subEl.textContent = subText;
+        } else if (subEl) {
+          subEl.remove();
+        }
+      }
+
+      // Modals
+      function openProductModal(id) {
+        state.editingId = id || null;
+        var titleEl = document.getElementById('productModalTitle');
+        var nameInput = document.getElementById('inputProductName');
+        var priceInput = document.getElementById('inputProductPrice');
+        var delBtn = document.getElementById('deleteProductBtn');
+        var confirmBox = document.getElementById('deleteConfirmBox');
+        confirmBox.classList.remove('open');
+
+        if (state.editingId) {
+          var p = state.products.find(function (x) { return x.id === state.editingId; });
+          if (!p) return;
+          titleEl.textContent = 'Edit Rokok';
+          nameInput.value = p.name;
+          priceInput.value = p.price;
+          delBtn.style.display = 'inline-flex';
+          document.getElementById('deleteProductName').textContent = p.name;
+        } else {
+          titleEl.textContent = 'Tambah Rokok Baru';
+          nameInput.value = '';
+          priceInput.value = '';
+          delBtn.style.display = 'none';
+        }
+        document.getElementById('productModal').classList.add('open');
+        setTimeout(function () { nameInput.focus(); }, 60);
+      }
+
+      function closeProductModal() {
+        document.getElementById('productModal').classList.remove('open');
+        state.editingId = null;
+      }
+
+      function openCheckoutModal() {
+        var summary = getCartSummary();
+        if (summary.items.length === 0) return;
+        document.getElementById('checkoutMeta').textContent = summary.totalQty + ' bungkus · ' + summary.items.length + ' merek';
+        document.getElementById('checkoutTotal').textContent = formatRp(summary.totalPrice);
+        document.getElementById('checkoutNote').value = '';
+        var html = '';
+        summary.items.forEach(function (it) {
+          html +=
+            '<li>' +
+              '<div>' +
+                '<div style="font-weight:600;color:var(--text);">' + escapeHtml(it.name) + '</div>' +
+                '<div style="font-size:12px;color:var(--text-muted);">' + it.qty + ' bks × ' + formatRp(it.price) + '</div>' +
+              '</div>' +
+              '<div style="font-weight:700;color:var(--green);white-space:nowrap;">' + formatRp(it.subtotal) + '</div>' +
+            '</li>';
+        });
+        document.getElementById('checkoutList').innerHTML = html;
+        document.getElementById('checkoutModal').classList.add('open');
+      }
+
+      function closeCheckoutModal() {
+        document.getElementById('checkoutModal').classList.remove('open');
+      }
+
+      function openConfirm(title, text, onOk) {
+        document.getElementById('confirmModalTitle').textContent = title;
+        document.getElementById('confirmModalText').textContent = text;
+        state.pendingConfirmAction = onOk;
+        document.getElementById('confirmModal').classList.add('open');
+      }
+
+      function closeConfirm() {
+        document.getElementById('confirmModal').classList.remove('open');
+        state.pendingConfirmAction = null;
+      }
+
+      function toggleMenu(open) {
+        document.getElementById('menuBackdrop').classList.toggle('open', open);
+        document.getElementById('dropdownMenu').classList.toggle('open', open);
+      }
+
+      // Wire events
+      document.getElementById('tabDaftar').addEventListener('click', function () {
+        state.tab = 'daftar';
+        renderAll();
+      });
+
+      document.getElementById('tabRiwayat').addEventListener('click', function () {
+        state.tab = 'riwayat';
+        renderAll();
+      });
+
+      document.getElementById('sortBtn').addEventListener('click', function () {
+        state.sortIndex = (state.sortIndex + 1) % SORT_MODES.length;
+        renderProducts();
+        showToast('Urutan: ' + SORT_MODES[state.sortIndex].label);
+      });
+
+      var searchInput = document.getElementById('searchInput');
+      var searchClearBtn = document.getElementById('searchClearBtn');
+      searchInput.addEventListener('input', function () {
+        state.search = searchInput.value;
+        searchClearBtn.classList.toggle('visible', state.search.length > 0);
+        renderProducts();
+      });
+
+      searchClearBtn.addEventListener('click', function () {
+        state.search = '';
+        searchInput.value = '';
+        searchClearBtn.classList.remove('visible');
+        searchInput.focus();
+        renderProducts();
+      });
+
+      document.getElementById('chipAll').addEventListener('click', function () {
+        state.filterSelected = false;
+        renderAll();
+      });
+
+      document.getElementById('chipSelected').addEventListener('click', function () {
+        state.filterSelected = true;
+        renderAll();
+      });
+
+      // Delegated events for product list
+      var productList = document.getElementById('productList');
+      productList.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        var action = btn.getAttribute('data-action');
+        var id = btn.getAttribute('data-id');
+        if (action === 'inc') {
+          setQty(id, (parseInt(state.cart[id], 10) || 0) + 1);
+        } else if (action === 'dec') {
+          setQty(id, (parseInt(state.cart[id], 10) || 0) - 1);
+        } else if (action === 'edit') {
+          openProductModal(id);
+        }
+      });
+
+      productList.addEventListener('input', function (e) {
+        var input = e.target.closest('input[data-action="qty"]');
+        if (!input) return;
+        var id = input.getAttribute('data-id');
+        var val = input.value === '' ? 0 : parseInt(input.value, 10);
+        setQty(id, isNaN(val) ? 0 : val);
+      });
+
+      productList.addEventListener('focusout', function (e) {
+        var input = e.target.closest('input[data-action="qty"]');
+        if (!input) return;
+        if (input.value === '') input.value = '0';
+      });
+
+      // Delegated events for history list
+      document.getElementById('historyList').addEventListener('click', function (e) {
+        var el = e.target.closest('[data-haction]');
+        if (!el) return;
+        var action = el.getAttribute('data-haction');
+        var hid = el.getAttribute('data-hid');
+        var entry = state.history.find(function (h) { return h.id === hid; });
+        if (!entry) return;
+
+        if (action === 'toggle') {
+          state.openHistoryIds[hid] = !state.openHistoryIds[hid];
+          renderHistory();
+        } else if (action === 'copy') {
+          copyText(buildRecapText(entry.items, entry.totalPrice, entry.note, formatDateTime(entry.date)));
+        } else if (action === 'reload') {
+          state.cart = {};
+          var added = 0;
+          entry.items.forEach(function (it) {
+            var exists = state.products.find(function (p) { return p.id === it.id; }) ||
+                         state.products.find(function (p) { return p.name.toLowerCase() === it.name.toLowerCase(); });
+            if (exists) {
+              state.cart[exists.id] = it.qty;
+              added++;
+            }
+          });
+          saveState();
+          state.tab = 'daftar';
+          state.filterSelected = added > 0;
+          renderAll();
+          showToast(added + ' merek dimuat ulang ke daftar');
+        } else if (action === 'delete') {
+          openConfirm('Hapus Riwayat', 'Hapus catatan belanja tanggal ' + formatDateTime(entry.date) + '?', function () {
+            state.history = state.history.filter(function (h) { return h.id !== hid; });
+            delete state.openHistoryIds[hid];
+            saveState();
+            renderAll();
+            showToast('Riwayat dihapus');
+          });
+        }
+      });
+
+      // FAB & Bottom Bar
+      document.getElementById('fabAdd').addEventListener('click', function () {
+        openProductModal(null);
+      });
+
+      document.getElementById('clearCartBtn').addEventListener('click', function () {
+        openConfirm('Reset Pilihan', 'Kosongkan semua jumlah bungkus yang sedang dipilih?', function () {
+          state.cart = {};
+          state.filterSelected = false;
+          saveState();
+          renderAll();
+          showToast('Pilihan direset');
+        });
+      });
+
+      document.getElementById('checkoutBtn').addEventListener('click', openCheckoutModal);
+
+      // Overflow Menu
+      document.getElementById('menuBtn').addEventListener('click', function () {
+        var isOpen = document.getElementById('dropdownMenu').classList.contains('open');
+        toggleMenu(!isOpen);
+      });
+
+      document.getElementById('menuBackdrop').addEventListener('click', function () { toggleMenu(false); });
+
+      document.getElementById('menuAddProduct').addEventListener('click', function () {
+        toggleMenu(false);
+        openProductModal(null);
+      });
+
+      document.getElementById('menuExportJson').addEventListener('click', function () {
+        toggleMenu(false);
+        var data = JSON.stringify({
+          app: 'belanja-rokok',
+          exportedAt: new Date().toISOString(),
+          products: state.products,
+          history: state.history
+        }, null, 2);
+        var blob = new Blob([data], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'backup-belanja-rokok.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON diunduh');
+      });
+
+      document.getElementById('menuImportJson').addEventListener('click', function () {
+        toggleMenu(false);
+        document.getElementById('importFileInput').click();
+      });
+
+      document.getElementById('importFileInput').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(reader.result);
+            if (!Array.isArray(parsed.products)) throw new Error('Invalid');
+            state.products = parsed.products.map(function (p, idx) {
+              return {
+                id: String(p.id || ('imp_' + Date.now() + '_' + idx)),
+                name: String(p.name || 'Produk').trim(),
+                price: Math.max(0, Math.round(Number(p.price) || 0))
+              };
+            });
+            if (Array.isArray(parsed.history)) state.history = parsed.history;
+            state.cart = {};
+            saveState();
+            renderAll();
+            showToast('Data berhasil di-restore (' + state.products.length + ' produk)');
+          } catch (err) {
+            showToast('File backup tidak valid');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('menuResetDefault').addEventListener('click', function () {
+        toggleMenu(false);
+        openConfirm('Pulihkan Daftar Awal', 'Kembalikan daftar rokok dan harga modal ke 158 produk bawaan? Riwayat belanja tetap aman.', function () {
+          state.products = DEFAULT_PRODUCTS.map(function (p) {
+            return { id: p.id, name: p.name, price: p.price };
+          });
+          state.cart = {};
+          state.filterSelected = false;
+          saveState();
+          renderAll();
+          showToast('Daftar awal dipulihkan');
+        });
+      });
+
+      // Product Modal actions
+      document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+      document.getElementById('cancelProductBtn').addEventListener('click', closeProductModal);
+      document.getElementById('productModal').addEventListener('click', function (e) {
+        if (e.target === this) closeProductModal();
+      });
+
+      document.getElementById('productForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('inputProductName').value.trim();
+        var price = Math.max(0, Math.round(Number(document.getElementById('inputProductPrice').value) || 0));
+        if (!name) return;
+
+        if (state.editingId) {
+          var idx = state.products.findIndex(function (x) { return x.id === state.editingId; });
+          if (idx !== -1) {
+            state.products[idx].name = name;
+            state.products[idx].price = price;
+          }
+          showToast('Produk diperbarui');
+        } else {
+          var newId = 'c_' + Date.now();
+          state.products.push({ id: newId, name: name, price: price });
+          showToast('Rokok ditambahkan');
+        }
+        saveState();
+        closeProductModal();
+        renderAll();
+      });
+
+      document.getElementById('deleteProductBtn').addEventListener('click', function () {
+        document.getElementById('deleteConfirmBox').classList.add('open');
+      });
+
+      document.getElementById('cancelDeleteProductBtn').addEventListener('click', function () {
+        document.getElementById('deleteConfirmBox').classList.remove('open');
+      });
+
+      document.getElementById('confirmDeleteProductBtn').addEventListener('click', function () {
+        if (!state.editingId) return;
+        state.products = state.products.filter(function (x) { return x.id !== state.editingId; });
+        delete state.cart[state.editingId];
+        saveState();
+        closeProductModal();
+        renderAll();
+        showToast('Produk dihapus');
+      });
+
+      // Checkout Modal actions
+      document.getElementById('closeCheckoutModal').addEventListener('click', closeCheckoutModal);
+      document.getElementById('checkoutModal').addEventListener('click', function (e) {
+        if (e.target === this) closeCheckoutModal();
+      });
+
+      document.getElementById('copyCheckoutBtn').addEventListener('click', function () {
+        var summary = getCartSummary();
+        var note = document.getElementById('checkoutNote').value.trim();
+        copyText(buildRecapText(summary.items, summary.totalPrice, note, formatDateTime(new Date().toISOString())));
+      });
+
+      document.getElementById('confirmSaveHistoryBtn').addEventListener('click', function () {
+        var summary = getCartSummary();
+        if (summary.items.length === 0) return;
+        var note = document.getElementById('checkoutNote').value.trim();
+        var entry = {
+          id: 'h_' + Date.now(),
+          date: new Date().toISOString(),
+          note: note,
+          totalQty: summary.totalQty,
+          totalPrice: summary.totalPrice,
+          items: summary.items.map(function (it) {
+            return { id: it.id, name: it.name, price: it.price, qty: it.qty };
+          })
+        };
+        state.history.unshift(entry);
+        state.cart = {};
+        state.filterSelected = false;
+        saveState();
+        closeCheckoutModal();
+        state.tab = 'riwayat';
+        state.openHistoryIds[entry.id] = true;
+        renderAll();
+        showToast('Belanjaan disimpan ke riwayat');
+      });
+
+      // Confirm Modal actions
+      document.getElementById('closeConfirmModal').addEventListener('click', closeConfirm);
+      document.getElementById('cancelConfirmBtn').addEventListener('click', closeConfirm);
+      document.getElementById('confirmModal').addEventListener('click', function (e) {
+        if (e.target === this) closeConfirm();
+      });
+      document.getElementById('okConfirmBtn').addEventListener('click', function () {
+        var fn = state.pendingConfirmAction;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      // Init
+      loadState();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
